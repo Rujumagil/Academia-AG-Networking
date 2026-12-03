@@ -44,6 +44,7 @@ var NAV=[
   ['candidates','Candidatos','◎'],
   ['event_registrations','Inscripciones a eventos','▣'],
   ['cinema_dec_2026','Cine · 1 diciembre','◈'],
+  ['posada_dec_2026','Posada · 12 diciembre','▣'],
   ['followups','Seguimientos','◷'],
   ['student_pipeline','Pipeline alumnos','▦'],
   ['reports','Reportes académicos','◫'],
@@ -344,6 +345,7 @@ function navCount(id){
   var d=state.data;
   if(id==='candidates')return d.candidates.filter(function(x){return x.status==='active';}).length;
   if(id==='event_registrations')return d.candidates.filter(isEventRegistration).length;
+  if(id==='posada_dec_2026')return d.candidates.filter(function(c){return isEventRegistration(c)&&eventRegistrationKind(c)==='posada';}).length;
   if(id==='cinema_dec_2026')return d.candidates.filter(function(c){return isEventRegistration(c)&&eventRegistrationKind(c)==='cine';}).length;
   if(id==='followups')return d.tasks.filter(function(x){return x.status==='pending';}).length;
   if(id==='student_pipeline')return studentPipelineItems().length;
@@ -441,6 +443,7 @@ function eventRegistrationKind(c){
   if(interest.indexOf('liderazgo de jóvenes')>=0 || interest.indexOf('liderazgo de jovenes')>=0) return 'liderazgo';
   if(interest.indexOf('conocer tu auto')>=0) return 'auto';
   if(/funci[oó]n de cine/i.test(interest)) return 'cine';
+  if(/posada navideña/.test(interest)&&interest.indexOf('2026-12-12')>=0) return 'posada';
   return 'otros';
 }
 function eventFollowupState(c){
@@ -493,6 +496,7 @@ function renderEventRegistrations(){
     {id:'liderazgo',title:'Liderazgo de Jóvenes',details:'13 de noviembre de 2026 · 6:30 p. m. a 9:00 p. m. · Sandy, Utah',url:'https://agbusinessnetworking.com/registro-liderazgo-jovenes.html'},
     {id:'auto',title:'¡Aprende a conocer tu auto!',details:'14 de noviembre de 2026 · 11:00 a. m. · West Valley City',url:'https://agbusinessnetworking.com/registro-taller-auto.html'},
     {id:'cine',title:'Función especial de cine · 1 de diciembre',details:'1 diciembre 2026 · 6:30 p. m. · Megaplex Sandy · máximo 5 asistentes por registro',url:'https://agbusinessnetworking.com/registro-cine-diciembre-2026.html'},
+    {id:'posada',title:'Posada Navideña · 12 diciembre',details:'12 diciembre 2026 · 5:00 p. m. · VIP Event Center · Salt Lake City',url:'https://agbusinessnetworking.com/registro-posada-navidad-2026.html'},
     {id:'otros',title:'Otros eventos',details:'Solicitudes de otras convocatorias',url:null}
   ];
   return eventMetrics(registrations)+eventDefinitions.map(function(event){
@@ -501,6 +505,11 @@ function renderEventRegistrations(){
     var c=eventCounts(items),link=event.url?'<a href="'+esc(event.url)+'" target="_blank" rel="noopener noreferrer">Ver landing del evento</a>':'';
     return panel(event.title+' · '+items.length+' solicitudes',event.details+' · '+c.total+' asistentes previstos',eventCards(items),link);
   }).join('');
+}
+function renderPosadaRegistrations(){
+  if(!state.crmReady)return renderCandidates();
+  var items=state.data.candidates.filter(function(c){return isEventRegistration(c)&&eventRegistrationKind(c)==='posada';});
+  return eventMetrics(items)+panel('Posada Navideña · 12 diciembre 2026','VIP Event Center · 5:00 p. m. · Salt Lake City, Utah',eventCards(items),'<a href="https://agbusinessnetworking.com/registro-posada-navidad-2026.html" target="_blank" rel="noopener noreferrer">Abrir landing</a>');
 }
 function renderCinemaRegistrations(){
   if(!state.crmReady)return renderCandidates();
@@ -1321,6 +1330,7 @@ function renderSection(){
   if(state.section==='summary')html=renderSummary();
   else if(state.section==='candidates')html=renderCandidates();
   else if(state.section==='event_registrations')html=renderEventRegistrations();
+  else if(state.section==='posada_dec_2026')html=renderPosadaRegistrations();
   else if(state.section==='cinema_dec_2026')html=renderCinemaRegistrations();
   else if(state.section==='followups')html=renderFollowups();
   else if(state.section==='student_pipeline')html=renderStudentPipeline();
