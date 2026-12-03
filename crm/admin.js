@@ -509,7 +509,8 @@ function renderEventRegistrations(){
 function renderPosadaRegistrations(){
   if(!state.crmReady)return renderCandidates();
   var items=state.data.candidates.filter(function(c){return isEventRegistration(c)&&eventRegistrationKind(c)==='posada';});
-  return eventMetrics(items)+panel('Posada Navideña · 12 diciembre 2026','VIP Event Center · 5:00 p. m. · Salt Lake City, Utah',eventCards(items),'<a href="https://agbusinessnetworking.com/registro-posada-navidad-2026.html" target="_blank" rel="noopener noreferrer">Abrir landing</a>');
+  var c=eventCounts(items), remaining=Math.max(0,350-c.total), occupancy=Math.min(100,Math.round(c.total/350*100));
+  return '<section class="back-metrics event-registration-metrics">'+metric('Aforo máximo',350,'Hasta 5 por invitación','navy')+metric('Lugares reservados',c.total,occupancy+'% del aforo','blue')+metric('Lugares disponibles',remaining,remaining===0?'EVENTO AGOTADO':'Disponibles para nuevos registros',remaining===0?'gold':'green')+'</section>'+eventMetrics(items)+panel('Posada Navideña · 12 diciembre 2026','VIP Event Center · 5:00 p. m. · Salt Lake City, Utah · Aforo 350 · Máximo 5 por invitación',eventCards(items),'<a href="https://agbusinessnetworking.com/registro-posada-navidad-2026.html" target="_blank" rel="noopener noreferrer">Abrir landing</a>');
 }
 function renderCinemaRegistrations(){
   if(!state.crmReady)return renderCandidates();
