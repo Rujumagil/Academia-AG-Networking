@@ -26,6 +26,18 @@
   // Eventos publicados y confirmados por sus carteles. La integración dinámica con Supabase queda como siguiente mejora.
   const events = [
     {
+  "date": "2026-12-12",
+  "title": "Posada Navideña",
+  "poster": "https://drive.google.com/thumbnail?id=1YgATA7r0mj60H-o-vK-SCwNsthvjOWor&sz=w1200",
+  "posterLink": "https://drive.google.com/file/d/1YgATA7r0mj60H-o-vK-SCwNsthvjOWor/view",
+  "alt": "Cartel oficial Posada Navideña de Angélica Gallardo",
+  "category": "Evento familiar · 12 diciembre · 5:00 p. m.",
+  "description": "Brincolines, Santa, piñatas, comida, juguetes y música. Una tarde de celebración para toda la familia.",
+  "place": "VIP Event Center · 1845 S 300 W, Salt Lake City, UT 84115",
+  "url": "registro-posada-navidad-2026.html",
+  "ctaLabel": "Registrar a mi familia →"
+},
+    {
       date: '2026-12-01',
       title: 'Noche de Cine · EVENTO AGOTADO',
       poster: 'https://static.wixstatic.com/media/11f124_31e6a60e8af64f608631e7340af0203a~mv2.jpg',
